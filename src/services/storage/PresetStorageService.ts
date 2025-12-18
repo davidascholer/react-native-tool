@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Clipboard } from 'react-native';
-import type { ComponentPreset } from '../store/slices/presetSlice';
+import type { PresetDefinition } from '../../types';
 
 const PRESETS_STORAGE_KEY = '@component_showcase:presets';
 const CHUNK_SIZE = 100 * 1024; // 100KB chunks
@@ -9,7 +9,7 @@ export class PresetStorageService {
   /**
    * Load all presets from AsyncStorage
    */
-  static async loadPresets(): Promise<ComponentPreset[]> {
+  static async loadPresets(): Promise<PresetDefinition[]> {
     try {
       const keys = await AsyncStorage.getAllKeys();
       const presetKeys = keys.filter((key) => key.startsWith(PRESETS_STORAGE_KEY));
@@ -39,7 +39,7 @@ export class PresetStorageService {
   /**
    * Save all presets to AsyncStorage
    */
-  static async savePresets(presets: ComponentPreset[]): Promise<void> {
+  static async savePresets(presets: PresetDefinition[]): Promise<void> {
     try {
       const data = JSON.stringify(presets);
 
@@ -58,7 +58,7 @@ export class PresetStorageService {
   /**
    * Save a single preset
    */
-  static async savePreset(preset: ComponentPreset): Promise<void> {
+  static async savePreset(preset: PresetDefinition): Promise<void> {
     try {
       const presets = await this.loadPresets();
       const existingIndex = presets.findIndex((p) => p.id === preset.id);
@@ -93,7 +93,7 @@ export class PresetStorageService {
   /**
    * Export preset to clipboard as JSON
    */
-  static async exportToClipboard(preset: ComponentPreset): Promise<void> {
+  static async exportToClipboard(preset: PresetDefinition): Promise<void> {
     try {
       const json = JSON.stringify(preset, null, 2);
       await Clipboard.setString(json);
@@ -106,14 +106,14 @@ export class PresetStorageService {
   /**
    * Import preset from clipboard
    */
-  static async importFromClipboard(): Promise<ComponentPreset | null> {
+  static async importFromClipboard(): Promise<PresetDefinition | null> {
     try {
       const text = await Clipboard.getString();
       if (!text) {
         return null;
       }
 
-      const preset = JSON.parse(text) as ComponentPreset;
+      const preset = JSON.parse(text) as PresetDefinition;
 
       // Validate preset structure
       if (!preset.id || !preset.name || !preset.componentId) {
@@ -130,7 +130,7 @@ export class PresetStorageService {
   /**
    * Export multiple presets to a shareable format
    */
-  static async exportToFile(presets: ComponentPreset[]): Promise<string> {
+  static async exportToFile(presets: PresetDefinition[]): Promise<string> {
     try {
       const exportData = {
         version: '1.0',
@@ -148,7 +148,7 @@ export class PresetStorageService {
   /**
    * Import multiple presets from a file format
    */
-  static async importFromFile(fileContent: string): Promise<ComponentPreset[]> {
+  static async importFromFile(fileContent: string): Promise<PresetDefinition[]> {
     try {
       const importData = JSON.parse(fileContent);
 
@@ -210,7 +210,7 @@ export class PresetStorageService {
   /**
    * Load chunked data
    */
-  private static async loadChunkedData(): Promise<ComponentPreset[]> {
+  private static async loadChunkedData(): Promise<PresetDefinition[]> {
     const metaData = await AsyncStorage.getItem(`${PRESETS_STORAGE_KEY}:meta`);
     if (!metaData) {
       return [];

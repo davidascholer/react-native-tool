@@ -1,6 +1,6 @@
 import React from 'react';
-import { ComponentLoadingState } from '../types';
-import { getComponentSchema } from '../components';
+import { ComponentLoadingState } from '../../registry/types';
+import { getComponentSchema } from '../../registry/components';
 
 class ComponentLoaderService {
   private cache: Map<string, ComponentLoadingState> = new Map();

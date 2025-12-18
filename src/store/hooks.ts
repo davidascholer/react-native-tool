@@ -1,6 +1,6 @@
 import { useComponentStore } from './slices/componentSlice';
 import { usePresetStore } from './slices/presetSlice';
-import { usePerformanceStore } from './slices/performanceSlice';
+import { usePerformanceStore } from './usePerformanceStore';
 
 // Component store selectors
 export const useComponentId = () => useComponentStore(state => state.currentComponentId);
