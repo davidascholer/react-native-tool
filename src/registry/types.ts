@@ -12,8 +12,9 @@ export type PropertyType =
   | 'transform';
 
 export interface PropertyDefinition<T = any> {
+  name: string;
   type: PropertyType;
-  label: string;
+  label?: string;
   defaultValue: T;
   description?: string;
   documentation?: string;

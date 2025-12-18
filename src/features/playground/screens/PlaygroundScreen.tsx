@@ -15,7 +15,7 @@ import { useTheme } from '../../../theme/providers/ThemeProvider';
 import { useComponentStore } from '../../../store/hooks';
 import { RootStackParamList } from '../../../app/navigation/types';
 import { PreviewPanel } from '../components/PreviewPanel';
-import { PropertyEditor } from '../components/PropertyEditor/PropertyEditor';
+import { PropertyEditor } from '../components/PropertyEditor';
 import { CodeViewer } from '../components/CodeViewer';
 
 type PlaygroundRouteProp = RouteProp<RootStackParamList, 'Playground'>;

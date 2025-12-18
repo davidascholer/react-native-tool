@@ -69,8 +69,11 @@ export const darkTheme: Theme = {
       fontSize: 17,
       fontWeight: '400',
       lineHeight: 22,
-    },
-    bodySmall: {
+    },    bodyBold: {
+      fontSize: 17,
+      fontWeight: '700',
+      lineHeight: 24,
+    },    bodySmall: {
       fontSize: 15,
       fontWeight: '400',
       lineHeight: 20,

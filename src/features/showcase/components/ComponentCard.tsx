@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { ComponentSchema } from '../../../registry/types';
 import { useTheme } from '../../../theme/providers/ThemeProvider';
 import { Badge } from '../../../components/atoms/Badge';

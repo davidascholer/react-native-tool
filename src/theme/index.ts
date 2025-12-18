@@ -21,6 +21,7 @@ export interface Theme {
     divider: string;
     error: string;
     errorDark: string;
+    errorLight: string;
     success: string;
     successDark: string;
     warning: string;
@@ -46,6 +47,7 @@ export interface Theme {
     h3: TextStyle;
     h4: TextStyle;
     body: TextStyle;
+    bodyBold: TextStyle;
     bodySmall: TextStyle;
     caption: TextStyle;
     overline: TextStyle;
