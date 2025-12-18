@@ -17,7 +17,7 @@ export const usePresetFilters = () => usePresetStore(state => state.filters);
 
 // Performance store selectors
 export const usePerformanceMetrics = () => usePerformanceStore(state => state.metrics);
-export const usePerformanceEnabled = () => usePerformanceStore(state => state.enabled);
+export const usePerformanceEnabled = () => usePerformanceStore((state: any) => state.enabled);
 
 // Re-export stores
 export { useComponentStore, usePresetStore, usePerformanceStore };

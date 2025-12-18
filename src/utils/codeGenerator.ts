@@ -124,7 +124,7 @@ function formatPropValue(value: any): string {
   return String(value);
 }
 
-export function highlightCode(code: string, language: 'typescript' | 'javascript'): HighlightedToken[] {
+export function highlightCode(code: string, _language: 'typescript' | 'javascript'): HighlightedToken[] {
   const tokens: HighlightedToken[] = [];
   
   const keywords = ['import', 'from', 'export', 'function', 'return', 'const', 'if', 'else', 'for', 'while'];
@@ -133,7 +133,6 @@ export function highlightCode(code: string, language: 'typescript' | 'javascript
   const lines = code.split('\n');
   
   lines.forEach((line, lineIndex) => {
-    let currentPos = 0;
     const trimmed = line.trim();
     
     // Comments

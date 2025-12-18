@@ -22,6 +22,7 @@ export const darkTheme: Theme = {
     divider: '#38383A',
     error: '#FF453A',
     errorDark: '#FF6961',
+    errorLight: '#B71C1C',
     success: '#32D74B',
     successDark: '#30DB5B',
     warning: '#FF9F0A',

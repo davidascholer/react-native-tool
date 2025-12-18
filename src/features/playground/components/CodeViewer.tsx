@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Clipboard } from 'react-native';
 import { useTheme } from '../../../theme/providers/ThemeProvider';
-import { useComponentStore } from '../../../store/useComponentStore';
+import { useComponentStore } from '../../../store/hooks';
 import { generateComponentCode, highlightCode } from '../../../utils/codeGenerator';
 import type { CodeGeneratorOptions } from '../../../utils/codeGenerator';
 

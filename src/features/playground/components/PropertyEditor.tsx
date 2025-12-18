@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../../theme/providers/ThemeProvider';
-import { useComponentStore } from '../../../store/useComponentStore';
+import { useComponentStore } from '../../../store/hooks';
 import { NumberEditor } from './property-editors/NumberEditor';
 import { ColorEditor } from './property-editors/ColorEditor';
 import { EnumEditor } from './property-editors/EnumEditor';
