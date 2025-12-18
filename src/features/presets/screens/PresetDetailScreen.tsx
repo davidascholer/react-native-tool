@@ -19,7 +19,7 @@ export function PresetDetailScreen({ route }: Props) {
   const toggleFavorite = usePresetStore(state => state.toggleFavorite);
   
   const preset = presets.find(p => p.id === presetId);
-  const isFavorite = favorites.includes(presetId);
+  const isFavorite = favorites.has(presetId);
 
   const handleDelete = useCallback(() => {
     Alert.alert(

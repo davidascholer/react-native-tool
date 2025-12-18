@@ -5,7 +5,7 @@ import { usePresetStore } from '../../../store/hooks';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../../app/navigation/types';
-import type { ComponentPreset } from '../../../store/slices/presetSlice';
+import type { PresetDefinition } from '../../../types';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -22,16 +22,16 @@ export function PresetsScreen() {
     const matchesSearch = preset.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          preset.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          preset.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesFavorites = filterMode === 'all' || favorites.includes(preset.id);
+    const matchesFavorites = filterMode === 'all' || favorites.has(preset.id);
     return matchesSearch && matchesFavorites;
   });
 
-  const handlePresetPress = useCallback((preset: ComponentPreset) => {
+  const handlePresetPress = useCallback((preset: PresetDefinition) => {
     navigation.navigate('PresetDetail', { presetId: preset.id });
   }, [navigation]);
 
-  const renderPreset = useCallback(({ item }: { item: ComponentPreset }) => {
-    const isFavorite = favorites.includes(item.id);
+  const renderPreset = useCallback(({ item }: { item: PresetDefinition }) => {
+    const isFavorite = favorites.has(item.id);
     
     return (
       <TouchableOpacity
