@@ -1,54 +1,123 @@
 # Component Showcase
 
-A comprehensive React Native application showcasing all built-in and popular community components with live property editing, code generation, and animation presets.
+A comprehensive React Native component library explorer with live preview, code generation, and performance monitoring.
 
-## Features
+## ✨ Features
 
-- **70+ Components**: All 28 core React Native components plus 45+ popular community components
-- **Live Property Editor**: Edit component props and styles in real-time with specialized editors
-- **Code Generation**: Generate TypeScript/JavaScript code with StyleSheet.create format
-- **Animation Presets**: 20 pre-built animation presets using Animated API and Reanimated
-- **Preset System**: Save, load, and export component configurations
-- **Performance Monitoring**: Real-time FPS tracking and accessibility testing
-- **Dark Mode**: Full theme support with light/dark/system modes
+- 📱 **Interactive Playground**: Test components with live property editing
+- 🎨 **Theme System**: Light/dark modes with comprehensive design tokens  
+- 💾 **Preset Management**: Save and share component configurations
+- 🎬 **Animation Library**: Pre-built animations and transitions
+- 📊 **Performance Monitor**: Real-time performance metrics and accessibility checks
+- 💻 **Code Generator**: Export components as TypeScript/JavaScript code
+- 🔍 **Component Registry**: 11+ components with full documentation
 
-## Project Structure
+## 🚀 Quick Start
 
-```
-src/
-├── app/                    # App configuration
-│   ├── navigation/         # Navigation setup
-│   └── providers/          # Context providers
-├── features/               # Feature modules
-│   ├── showcase/          # Component list screen
-│   ├── playground/        # Component detail/editor screen
-│   ├── presets/           # Preset management
-│   ├── animations/        # Animation controls
-│   └── settings/          # App settings
-├── registry/              # Component registry
-│   ├── components/        # Component definitions
-│   ├── schemas/           # Property schemas
-│   └── types/             # Type definitions
-├── store/                 # Zustand state management
-├── services/              # Business logic services
-├── theme/                 # Theming system
-├── utils/                 # Utility functions
-└── components/            # Reusable UI components
-```
+### Prerequisites
 
-## Setup
+- Node.js 18+
+- React Native environment ([setup guide](https://reactnative.dev/docs/environment-setup))
+- For iOS: Xcode 14+, CocoaPods
+- For Android: Android Studio, JDK 17+
+
+### Installation & Running
 
 ```bash
 # Install dependencies
-npm install
+npm install --legacy-peer-deps
 
 # iOS
 cd ios && pod install && cd ..
-npm run ios
+npx react-native run-ios
 
-# Android
-npm run android
+# Android  
+npx react-native run-android
+
+# Type checking
+npm run type-check
 ```
+
+## 📦 Component Registry
+
+Available components:
+- **Button**: Customizable button with variants and sizes
+- **Badge**: Labels and status indicators
+- **Card**: Container with elevation and borders
+- **Switch**: Toggle component
+- **Slider**: Range input control
+- **Avatar**: User profile images with fallbacks
+- **Chip**: Compact elements for tags/filters
+- **ProgressBar**: Linear progress indicator
+- **Spinner**: Loading animation
+- **Divider**: Visual separator
+- **ListItem**: Flexible list row component
+
+## 🏗️ Architecture
+
+```
+src/
+├── components/          # Atomic design components
+│   ├── atoms/          # Basic components (Button, Badge, etc.)
+│   ├── molecules/      # Composite components (Cards, ListItems)
+│   └── organisms/      # Complex components (PerformanceOverlay)
+├── features/           # Feature modules
+│   ├── showcase/       # Component gallery
+│   ├── playground/     # Interactive testing
+│   ├── presets/        # Preset management
+│   └── settings/       # App settings
+├── navigation/         # Navigation configuration
+├── registry/           # Component metadata & definitions
+├── store/             # Zustand state management
+├── theme/             # Design system (colors, typography, spacing)
+└── utils/             # Helpers (code generator, validators)
+```
+
+### State Management
+- **Zustand**: Lightweight state with slices (component, preset, performance)
+
+### Theme System
+- Design tokens for colors, typography, spacing
+- Light/dark mode support
+- Platform-specific adaptations
+
+## 🛠️ Development
+
+### Build Configuration
+- **Android**: Gradle 8.1.4, Kotlin 1.9.22, minSdk 23, targetSdk 34, Hermes enabled
+- **iOS**: iOS 13.4+, CocoaPods, Flipper support
+- **New Architecture**: Disabled (enable in gradle.properties)
+
+### Key Dependencies
+- `react-native` 0.76.5
+- `@react-navigation/native` + stack/bottom-tabs
+- `zustand`, `@shopify/flash-list`
+- `react-native-reanimated`, `react-native-vector-icons`
+- `@react-native-community/slider`, `react-native-view-shot`
+
+### Troubleshooting
+
+**Metro cache issues:**
+```bash
+npm start -- --reset-cache
+```
+
+**Android build fails:**
+```bash
+cd android && ./gradlew clean && cd ..
+```
+
+**iOS build fails:**
+```bash
+cd ios && pod deintegrate && pod install && cd ..
+```
+
+**Type errors:**  
+~50 minor warnings remain (unused variables) - won't affect runtime.
+
+## 📝 License
+
+MIT
 
 ## Development
 
