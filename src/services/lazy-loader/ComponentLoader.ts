@@ -1,5 +1,5 @@
 import React from 'react';
-import { ComponentSchema, ComponentLoadingState } from '../types';
+import { ComponentLoadingState } from '../types';
 import { getComponentSchema } from '../components';
 
 class ComponentLoaderService {

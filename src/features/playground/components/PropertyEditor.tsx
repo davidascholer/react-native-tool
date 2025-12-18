@@ -122,9 +122,9 @@ export function PropertyEditor() {
     }
   };
 
-  const componentProps = component.props?.filter((p) => !p.isStyleProp) || [];
-  const commonProps = componentProps.filter((p) => p.category === 'common' || !p.category);
-  const advancedProps = componentProps.filter((p) => p.category === 'advanced');
+  const componentProps = component.props?.filter((p: PropertyDefinition) => !p.isStyleProp) || [];
+  const commonProps = componentProps.filter((p: PropertyDefinition) => p.category === 'common' || !p.category);
+  const advancedProps = componentProps.filter((p: PropertyDefinition) => p.category === 'advanced');
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
@@ -151,7 +151,7 @@ export function PropertyEditor() {
 
             {sections.componentProps && (
               <View style={styles.sectionContent}>
-                {commonProps.map((prop) => renderProperty(prop, false))}
+                {commonProps.map((prop: PropertyDefinition) => renderProperty(prop, false))}
               </View>
             )}
           </View>
@@ -173,7 +173,7 @@ export function PropertyEditor() {
 
             {sections.style && (
               <View style={styles.sectionContent}>
-                {component.styleProps.slice(0, 10).map((prop) => renderProperty(prop, true))}
+                {component.styleProps.slice(0, 10).map((prop: PropertyDefinition) => renderProperty(prop, true))}
               </View>
             )}
           </View>
@@ -195,7 +195,7 @@ export function PropertyEditor() {
 
             {sections.advanced && (
               <View style={styles.sectionContent}>
-                {advancedProps.map((prop) => renderProperty(prop, false))}
+                {advancedProps.map((prop: PropertyDefinition) => renderProperty(prop, false))}
               </View>
             )}
           </View>

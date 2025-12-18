@@ -1,5 +1,5 @@
 import { CORE_COMPONENTS } from './core';
-import { ComponentSchema, ComponentLoadingState } from '../types';
+import { ComponentSchema } from '../types';
 
 // Community components will be added here
 export const COMMUNITY_COMPONENTS: Record<string, ComponentSchema> = {

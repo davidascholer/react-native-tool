@@ -27,7 +27,7 @@ export function Badge({
   variant = 'filled',
   size = 'md',
   onPress,
-  onRemove,
+  // onRemove,
   style,
 }: BadgeProps) {
   const { theme } = useTheme();
@@ -64,5 +64,3 @@ export function Badge({
     </Container>
   );
 }
-
-const styles = StyleSheet.create({});

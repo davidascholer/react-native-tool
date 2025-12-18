@@ -11,8 +11,6 @@ import { useTheme } from '../../../theme/providers/ThemeProvider';
 import { useComponentStore } from '../../../store/hooks';
 import { ErrorBoundary } from '../../../components/organisms/ErrorBoundary';
 
-const { width: screenWidth } = Dimensions.get('window');
-
 export function PreviewPanel() {
   const { theme } = useTheme();
   const viewShotRef = useRef<ViewShot>(null);
@@ -21,17 +19,17 @@ export function PreviewPanel() {
   const currentProps = useComponentStore(state => state.currentProps);
   const currentStyle = useComponentStore(state => state.currentStyle);
 
-  const captureScreenshot = useCallback(async (): Promise<string> => {
-    if (!viewShotRef.current) return '';
-    
-    try {
-      const uri = await viewShotRef.current.capture?.();
-      return uri || '';
-    } catch (error) {
-      console.error('Screenshot capture failed:', error);
-      return '';
-    }
-  }, []);
+  // const captureScreenshot = useCallback(async (): Promise<string> => {
+  //   if (!viewShotRef.current) return '';
+  //   
+  //   try {
+  //     const uri = await viewShotRef.current.capture?.();
+  //     return uri || '';
+  //   } catch (error) {
+  //     console.error('Screenshot capture failed:', error);
+  //     return '';
+  //   }
+  // }, []);
 
   if (loadingState.status === 'loading') {
     return (

@@ -5,7 +5,7 @@ import { usePerformanceStore } from '../../store/usePerformanceStore';
 
 export function PerformanceOverlay() {
   const { theme } = useTheme();
-  const { metrics, isEnabled, togglePerformanceMonitoring } = usePerformanceStore();
+  const { metrics, isEnabled } = usePerformanceStore();
   const [expanded, setExpanded] = useState(false);
   const [position] = useState(new Animated.ValueXY({ x: 20, y: 100 }));
 

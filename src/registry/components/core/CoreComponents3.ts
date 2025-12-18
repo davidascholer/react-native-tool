@@ -1,5 +1,5 @@
 import type { ComponentSchema } from '../types';
-import { VIEW_STYLE_PROPS, TEXT_STYLE_PROPS } from '../schemas/styleProperties';
+import { VIEW_STYLE_PROPS } from '../schemas/styleProperties';
 
 export const TouchableOpacityComponent: ComponentSchema = {
   id: 'core.touchableopacity',

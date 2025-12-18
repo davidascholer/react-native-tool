@@ -25,7 +25,7 @@ export function PlaygroundScreen() {
   const { theme } = useTheme();
   const route = useRoute<PlaygroundRouteProp>();
   const navigation = useNavigation<NavigationProp>();
-  const { componentId, presetId } = route.params;
+  const { componentId } = route.params;
   
   const setComponent = useComponentStore(state => state.setComponent);
 
