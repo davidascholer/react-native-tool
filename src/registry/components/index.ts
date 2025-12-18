@@ -23,8 +23,9 @@ export function getComponentsByCategory(category: string): ComponentSchema[] {
   return getAllComponents().filter(c => c.category === category);
 }
 
-export function getComponentsByTier(tier: 1 | 2 | 3): ComponentSchema[] {
+export function getComponentsByTier(tier: string): ComponentSchema[] {
   return getAllComponents().filter(c => c.tier === tier);
 }
 
 export * from './core';
+
